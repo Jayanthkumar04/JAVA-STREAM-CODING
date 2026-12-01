@@ -7,3 +7,5 @@ findFirst();
 Comparator.comparing(ele->ele.length()) // for comparing length of string
 .sorted(Comparator.comparingDouble(emp->-1*emp.getSalary()))
 
+
+//  .collect(Collectors.groupingBy(x->x,Collectors.counting()));
