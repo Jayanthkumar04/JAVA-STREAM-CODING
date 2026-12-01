@@ -10,6 +10,10 @@ Comparator.comparing(ele->ele.length()) // for comparing length of string
 
 //  .collect(Collectors.groupingBy(x->x,Collectors.counting()));
 
+summing
 //.collect(Collectors.groupingBy(txn->txn.getCategory(),Collectors.summingDouble(txn->txn.getAmount())));
-
+average
 //.collect(Collectors.groupingBy(txn->txn.getCategory(),Collectors.averaginDouble(txn->txn.getAmount())));
+
+max in the group
+.collect(Collectors.groupingBy(emp->emp.getDept(),Collectors.maxBy(Comparator.comparingDouble(emp->emp.getSalary()))));
