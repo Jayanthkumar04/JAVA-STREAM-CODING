@@ -12,3 +12,4 @@ Comparator.comparing(ele->ele.length()) // for comparing length of string
 
 //.collect(Collectors.groupingBy(txn->txn.getCategory(),Collectors.summingDouble(txn->txn.getAmount())));
 
+//.collect(Collectors.groupingBy(txn->txn.getCategory(),Collectors.averaginDouble(txn->txn.getAmount())));
