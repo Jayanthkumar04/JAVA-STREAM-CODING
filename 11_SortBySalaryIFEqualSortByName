@@ -1,0 +1,57 @@
+import java.util.*;
+import java.util.stream.*;
+class Employee {
+    private String name;
+    private int age;
+    private double salary;
+
+    public Employee(String name, int age, double salary) {
+        this.name = name;
+        this.age = age;
+        this.salary = salary;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
+
+    @Override
+    public String toString() {
+        return "Employee{name='" + name + "', age=" + age + ", salary=" + salary + "}";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        List<Employee> employees = Arrays.asList(
+                new Employee("Sneha", 25, 45000),
+                new Employee("Priya", 28, 52000),
+                new Employee("Arjun", 30, 65000),
+                new Employee("Rahul", 26, 45000),
+                new Employee("Vikram", 32, 75000)
+        );
+
+        System.out.println(employees);
+
+        
+     List<Employee> ans = employees.stream()
+                                   .sorted((emp1,emp2)->{
+                     if(emp1.getSalary() > emp2.getSalary()) {return 1;}
+                     else if(emp1.getSalary()<emp2.getSalary()) {return -1;} 
+                     else {return emp1.getName().compareTo(emp2.getName());
+                          }        })
+         .collect(Collectors.toList());
+
+                System.out.println(ans);
+        
+    }
+}
