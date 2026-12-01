@@ -1,0 +1,68 @@
+import java.util.*;
+import java.util.stream.*;
+class Employee {
+    private String name;
+    private int age;
+    private double salary;
+    private String dept;
+
+    public Employee(String name, int age, double salary, String dept) {
+        this.name = name;
+        this.age = age;
+        this.salary = salary;
+        this.dept = dept;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
+
+    public String getDept() {
+        return dept;
+    }
+
+    @Override
+    public String toString() {
+        return "Employee{name='" + name +
+                "', age=" + age +
+                ", salary=" + salary +
+                ", dept='" + dept + "'}";
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+
+List<Employee> employees = Arrays.asList(
+        // IT Department
+        new Employee("Sneha", 25, 45000, "IT"),
+        new Employee("Rahul", 26, 55000, "IT"),
+        new Employee("Arjun", 30, 65000, "IT"),
+        new Employee("Kiran", 28, 50000, "IT"),
+
+        // HR Department
+        new Employee("Priya", 28, 52000, "HR"),
+        new Employee("Vikram", 32, 75000, "HR"),
+        new Employee("Anjali", 27, 48000, "HR"),
+        new Employee("Rohit", 29, 60000, "HR"),
+
+        // Finance Department
+        new Employee("Amit", 31, 70000, "Finance"),
+        new Employee("Pooja", 24, 42000, "Finance"),
+        new Employee("Suresh", 35, 80000, "Finance"),
+        new Employee("Divya", 26, 58000, "Finance")
+);
+      Map<String,Double> ans =   employees.stream()
+                   .collect(Collectors.groupingBy(emp->emp.getDept(),Collectors.averagingDouble(emp->emp.getSalary())));
+
+        System.out.println(ans);
+        
+    }
+}
